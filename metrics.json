@@ -1,0 +1,79 @@
+{
+  "data": {
+    "rows": 10000,
+    "columns": 14,
+    "missing_values": 0,
+    "duplicate_customers": 0,
+    "churn_rate": 0.2037,
+    "churned_customers": 2037
+  },
+  "best_model": "Gradient Boosting",
+  "threshold": 0.6400000000000003,
+  "test": {
+    "default_0.50": {
+      "threshold": 0.5,
+      "accuracy": 0.8175,
+      "precision": 0.5388888888888889,
+      "recall": 0.714987714987715,
+      "f1": 0.614572333685322,
+      "tp": 291,
+      "fp": 249,
+      "fn": 116,
+      "tn": 1344
+    },
+    "tuned": {
+      "threshold": 0.64,
+      "accuracy": 0.8525,
+      "precision": 0.6421319796954315,
+      "recall": 0.6216216216216216,
+      "f1": 0.6317103620474407,
+      "tp": 253,
+      "fp": 141,
+      "fn": 154,
+      "tn": 1452
+    },
+    "roc_auc": 0.8605292503597588,
+    "pr_auc": 0.7086627957976
+  },
+  "segments": {
+    "k": 4,
+    "silhouette": {
+      "3": 0.1439412823159158,
+      "4": 0.15572900762954503,
+      "5": 0.15419088307188936,
+      "6": 0.14616821815156947
+    }
+  },
+  "gains": [
+    {
+      "top_pct_customers": 0.05,
+      "customers": 500,
+      "churners_captured": 0.22778595974472263,
+      "lift": 4.555719194894452
+    },
+    {
+      "top_pct_customers": 0.1,
+      "customers": 1000,
+      "churners_captured": 0.4054982817869416,
+      "lift": 4.054982817869416
+    },
+    {
+      "top_pct_customers": 0.2,
+      "customers": 2000,
+      "churners_captured": 0.6229749631811488,
+      "lift": 3.1148748159057438
+    },
+    {
+      "top_pct_customers": 0.3,
+      "customers": 3000,
+      "churners_captured": 0.741286205203731,
+      "lift": 2.47095401734577
+    },
+    {
+      "top_pct_customers": 0.5,
+      "customers": 5000,
+      "churners_captured": 0.8787432498772705,
+      "lift": 1.757486499754541
+    }
+  ]
+}
