@@ -65,12 +65,13 @@ Business understanding -> Data validation -> EDA -> Feature engineering -> Model
 
 | Output | Description |
 |---|---|
-| `reports/retention_target_list.xlsx` | Every customer ranked by churn probability, with risk tier, segment, key risk driver and recommended action. Extra sheets: segments, churn flags, model comparison, business case |
-| `reports/results_summary.md` | Auto-generated results: metrics, segments, gains, business case and resume-ready bullets |
-| `reports/figures/` | 6 charts: EDA, ROC curves, confusion matrix, churn drivers, segments, cumulative gains |
-| `reports/retention_messages.csv` | GenAI-drafted personalised retention messages for High-tier customers |
-| `notebooks/churn_analysis.ipynb` | Step-by-step analysis with business commentary |
+| `retention_target_list.xlsx` | Every customer ranked by churn probability, with risk tier, segment, key risk driver and recommended action. Extra sheets: segments, churn flags, model comparison, business case |
+| `results_summary.md` | Auto-generated results: metrics, segments, gains and business case |
+| `01-06_*.png` | 6 charts: EDA, ROC curves, confusion matrix, churn drivers, segments, cumulative gains |
+| `churn_analysis.ipynb` | Step-by-step analysis with business commentary |
+| `genai_retention_messages.py` | Script that drafts personalised retention messages for High-tier customers using Gemini |
 
+---
 ---
 
 ## Retention playbook
@@ -118,12 +119,12 @@ pip install -r requirements.txt
 python churn_pipeline.py --data Churn_Modelling.csv --out reports
 
 # 4. Optional: GenAI retention messages
-python src/genai_retention_messages.py --top 20 --dry-run      # preview prompts, no API key needed
+python genai_retention_messages.py --top 20 --dry-run      # preview prompts, no API key needed
 export GEMINI_API_KEY="your-key"                               # Windows: set GEMINI_API_KEY=your-key
-python src/genai_retention_messages.py --top 20
+python genai_retention_messages.py --top 20
 
 # Or explore step by step
-jupyter notebook notebooks/churn_analysis.ipynb
+jupyter notebook churn_analysis.ipynb
 ```
 
 The script uses `gemini-flash-latest` by default. To use a specific model, set `GEMINI_MODEL` (for example `export GEMINI_MODEL=<model-name>`) using a name from Google's current model list.
@@ -134,14 +135,13 @@ The script uses `gemini-flash-latest` by default. To use a specific model, set `
 
 ```
 churn-retention-analytics/
-├── data/
-│   └── README.md                     # dataset download instructions
-├── notebooks/
-│   └── churn_analysis.ipynb          # step-by-step analysis with business commentary
-├── src/
-│   ├── churn_pipeline.py             # end-to-end pipeline (validation -> model -> segments -> target list)
-│   └── genai_retention_messages.py   # Gemini-powered personalised retention outreach
-├── reports/                          # generated outputs (figures, Excel target list, summary)
+├── churn_pipeline.py              # end-to-end pipeline (validation -> model -> segments -> target list)
+├── genai_retention_messages.py    # Gemini-powered personalised retention outreach
+├── churn_analysis.ipynb           # step-by-step analysis with business commentary
+├── results_summary.md             # auto-generated results and metrics
+├── retention_target_list.xlsx     # ranked customer target list with actions
+├── metrics.json                   # model metrics
+├── 01-06_*.png                    # 6 charts (EDA, ROC, confusion matrix, drivers, segments, gains)
 ├── requirements.txt
 └── README.md
 ```
