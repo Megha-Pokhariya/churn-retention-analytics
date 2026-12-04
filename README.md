@@ -16,7 +16,7 @@ This project builds an end-to-end retention engine that:
 3. **Segments** customers into named personas with K-Means and shows where churn concentrates.
 4. **Acts** by producing a ranked **retention target list** (risk tier, key risk driver, recommended action), an **ROI-based campaign plan**, and **GenAI-drafted personalised outreach** with Gemini.
 
-> 📊 All results from the latest run are in **[`reports/results_summary.md`](reports/results_summary.md)**. It is generated automatically, so every number traces back to the code.
+> 📊 All results from the latest run are in **[`results_summary.md`](results_summary.md)**. It is generated automatically, so every number traces back to the code.
 
 ---
 
@@ -56,8 +56,8 @@ Business understanding -> Data validation -> EDA -> Feature engineering -> Model
 
 | | |
 |---|---|
-| ![EDA](reports/figures/01_eda_churn_drivers.png) | ![Gains](reports/figures/06_cumulative_gains.png) |
-| ![Drivers](reports/figures/04_churn_drivers.png) | ![Segments](reports/figures/05_segments.png) |
+| ![EDA](01_eda_churn_drivers.png) | ![Gains](06_cumulative_gains.png) |
+| ![Drivers](04_churn_drivers.png) | ![Segments](05_segments.png) |
 
 ---
 
@@ -115,7 +115,7 @@ pip install -r requirements.txt
 # 2. Download the dataset (see data/README.md) to data/Churn_Modelling.csv
 
 # 3. Run the full pipeline (about 1-2 minutes)
-python src/churn_pipeline.py --data data/Churn_Modelling.csv --out reports
+python churn_pipeline.py --data Churn_Modelling.csv --out reports
 
 # 4. Optional: GenAI retention messages
 python src/genai_retention_messages.py --top 20 --dry-run      # preview prompts, no API key needed
